@@ -16,11 +16,13 @@ jobs:
         with:
           python-version: '3.8'
 
-      - name: Install PyInstaller 5.13.2
-        run: pip install pyinstaller==5.13.2
+      - name: Install deps
+        run: |
+          pip install pyinstaller==5.13.2
+          pip install -r requirements.txt
 
       - name: Build EXE
-        run: pyinstaller --onefile --windowed --noupx --name AIChat app.py
+        run: pyinstaller --onefile --windowed --noupx --collect-all customtkinter --name AIChat app.py
 
       - name: Show dist contents
         run: dir dist
